@@ -1,6 +1,6 @@
 {
   "name": "@cityssm/pdf-puppeteer",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "description": "Converts URLs and HTML to PDFs using Puppeteer.",
   "license": "MIT",
   "repository": "github:cityssm/pdf-puppeteer",
