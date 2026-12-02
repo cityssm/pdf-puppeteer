@@ -2,6 +2,38 @@
   "name": "@cityssm/pdf-puppeteer",
   "version": "7.0.0",
   "description": "Converts URLs and HTML to PDFs using Puppeteer.",
+  "license": "MIT",
+  "repository": "github:cityssm/pdf-puppeteer",
+  "author": "The Corporation of the City of Sault Ste. Marie",
+  "contributors": [
+    "Joe Higgs (https://github.com/joehiggs)",
+    "Christopher Miller (https://github.com/christophermllr)",
+    "Max (https://github.com/MaxGuitet)",
+    "Chris Kacerguis (https://github.com/chriskacerguis)",
+    "Van Huong (https://github.com/vnnvanhuong)",
+    "Tran Chuong (https://github.com/chuongtrh)"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./debug": "./debug.config.js"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --env-file=\".dev.env\" --test \"test/*.test.js\"",
+    "postinstall": "node ./postinstall.js",
+    "test": "node --env-file=\".dev.env\" --test \"test/*.test.js\""
+  },
+  "files": [
+    "debug.config.*",
+    "defaultOptions.*",
+    "index.*",
+    "pageToPdf.*",
+    "postinstall.*"
+  ],
   "keywords": [
     "pdf",
     "puppeteer",
@@ -17,60 +49,6 @@
     "pdf-puppeteer",
     "puppeteer-pdf"
   ],
-  "homepage": "https://github.com/cityssm/pdf-puppeteer#readme",
-  "bugs": {
-    "url": "https://github.com/cityssm/pdf-puppeteer/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cityssm/pdf-puppeteer.git"
-  },
-  "license": "MIT",
-  "author": "The Corporation of the City of Sault Ste. Marie",
-  "contributors": [
-    {
-      "name": "Joe Higgs",
-      "url": "https://github.com/joehiggs"
-    },
-    {
-      "name": "Christopher Miller",
-      "url": "https://github.com/christophermllr"
-    },
-    {
-      "name": "Max",
-      "url": "https://github.com/MaxGuitet"
-    },
-    {
-      "name": "Chris Kacerguis",
-      "url": "https://github.com/chriskacerguis"
-    },
-    {
-      "name": "Van Huong",
-      "url": "https://github.com/vnnvanhuong"
-    },
-    {
-      "name": "Tran Chuong",
-      "url": "https://github.com/chuongtrh"
-    }
-  ],
-  "sideEffects": false,
-  "type": "module",
-  "exports": {
-    ".": "./index.js",
-    "./debug": "./debug.config.js"
-  },
-  "files": [
-    "debug.config.*",
-    "defaultOptions.*",
-    "index.*",
-    "pageToPdf.*",
-    "postinstall.*"
-  ],
-  "scripts": {
-    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --env-file=\".dev.env\" --test \"test/*.test.js\"",
-    "postinstall": "node ./postinstall.js",
-    "test": "node --env-file=\".dev.env\" --test \"test/*.test.js\""
-  },
   "dependencies": {
     "@cityssm/paper-sizes": "^1.0.2",
     "@cityssm/puppeteer-launch": "^9.1.0",
@@ -82,9 +60,6 @@
     "@types/node": "^26.6.11",
     "eslint-config-cityssm": "^62.2.0",
     "prettier-config-cityssm": "^3.0.1"
-  },
-  "engines": {
-    "node": ">=22.12.0"
   },
   "allowScripts": {
     "puppeteer": true,

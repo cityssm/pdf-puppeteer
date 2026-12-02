@@ -1,3 +1,5 @@
+/* eslint-disable node-test/no-async-describe */
+
 import assert from 'node:assert'
 import fs from 'node:fs/promises'
 import os from 'node:os'
@@ -23,7 +25,7 @@ const html = `<html>
 
 await describe('pdf-puppeteer', async () => {
   await it('Converts HTML to PDF', async () => {
-    let isValidPdf = false
+    let isValidPdf: boolean
 
     const pdfPuppeteer = new PdfPuppeteer({
       disableSandbox: true
@@ -45,7 +47,7 @@ await describe('pdf-puppeteer', async () => {
   })
 
   await it('Converts a website to PDF', async () => {
-    let isValidPdf = false
+    let isValidPdf: boolean
 
     const pdfPuppeteer = new PdfPuppeteer({
       disableSandbox: true

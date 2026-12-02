@@ -4,7 +4,7 @@ import { getPaperSize } from '@cityssm/paper-sizes'
 import type { puppeteer } from '@cityssm/puppeteer-launch'
 
 import { DEBUG_NAMESPACE } from './debug.config.js'
-import { type PDFOptions, defaultPdfOptions } from './defaultOptions.js'
+import { type PdfOptions, defaultPdfOptions } from './defaultOptions.js'
 
 const debug = debuglog(`${DEBUG_NAMESPACE}:pageToPdf`)
 
@@ -19,7 +19,7 @@ const debug = debuglog(`${DEBUG_NAMESPACE}:pageToPdf`)
  */
 export default async function pageToPdf(
   page: puppeteer.Page,
-  instancePdfOptions: PDFOptions = {}
+  instancePdfOptions: PdfOptions = {}
 ): Promise<Uint8Array> {
   debug('Generating PDF...')
 

@@ -6,11 +6,11 @@ import { millisecondsInOneMinute, secondsToMillis } from '@cityssm/to-millis'
  * PDF Options
  */
 
-export type PDFOptions = Omit<puppeteer.PDFOptions, 'format'> & {
+export type PdfOptions = Omit<puppeteer.PDFOptions, 'format'> & {
   format?: PaperType | puppeteer.PaperFormat
 }
 
-export const defaultPdfOptions: PDFOptions = {
+export const defaultPdfOptions: PdfOptions = {
   format: 'Letter',
   printBackground: true
 } as const
@@ -19,7 +19,7 @@ export const defaultPdfOptions: PDFOptions = {
  * PDF Puppeteer Options
  */
 
-export interface PDFPuppeteerOptions {
+export type PdfPuppeteerOptions = {
   /**
    * The browser to use.
    * Default: 'chrome'
@@ -50,7 +50,7 @@ export interface PDFPuppeteerOptions {
   browserCloseTimeoutMillis: number
 }
 
-export const defaultPdfPuppeteerOptions: PDFPuppeteerOptions = {
+export const defaultPdfPuppeteerOptions: PdfPuppeteerOptions = {
   browser: 'chrome',
   browserCloseTimeoutMillis: millisecondsInOneMinute,
   disableSandbox: false,

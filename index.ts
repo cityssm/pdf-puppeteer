@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import { debuglog } from 'node:util'
 
 import launchPuppeteer, { type puppeteer } from '@cityssm/puppeteer-launch'
@@ -5,8 +6,8 @@ import exitHook from 'exit-hook'
 
 import { DEBUG_NAMESPACE } from './debug.config.js'
 import {
-  type PDFOptions,
-  type PDFPuppeteerOptions,
+  type PdfOptions,
+  type PdfPuppeteerOptions,
   defaultPdfPuppeteerOptions,
   defaultPuppeteerOptions,
   htmlNavigationTimeoutMillis,
@@ -20,14 +21,14 @@ export class PdfPuppeteer {
   #browser: puppeteer.Browser | undefined
   #browserTimeout: NodeJS.Timeout | undefined
 
-  readonly #pdfPuppeteerOptions: PDFPuppeteerOptions
+  readonly #pdfPuppeteerOptions: PdfPuppeteerOptions
 
   #puppeteerOptions: Exclude<Parameters<typeof launchPuppeteer>[0], undefined> =
     {
       ...defaultPuppeteerOptions
     }
 
-  constructor(pdfPuppeteerOptions: Partial<PDFPuppeteerOptions> = {}) {
+  constructor(pdfPuppeteerOptions: Partial<PdfPuppeteerOptions> = {}) {
     this.#pdfPuppeteerOptions = {
       ...defaultPdfPuppeteerOptions,
       ...pdfPuppeteerOptions
@@ -45,19 +46,21 @@ export class PdfPuppeteer {
    * This method ensures that the browser is closed properly.
    */
   async closeBrowser(): Promise<void> {
-    if (this.#browser !== undefined) {
-      debug('Closing browser...')
-
-      this.#clearBrowserCloseTimeout()
-
-      try {
-        await this.#browser.close()
-      } catch (error) {
-        debug('Error closing browser:', error)
-      }
-
-      this.#browser = undefined
+    if (this.#browser === undefined) {
+      return
     }
+
+    debug('Closing browser...')
+
+    this.#clearBrowserCloseTimeout()
+
+    try {
+      await this.#browser.close()
+    } catch (error) {
+      debug('Error closing browser:', error)
+    }
+
+    this.#browser = undefined
   }
 
   /**
@@ -77,7 +80,7 @@ export class PdfPuppeteer {
    */
   async fromHtml(
     html: string,
-    pdfOptions: PDFOptions = {}
+    pdfOptions: PdfOptions = {}
   ): Promise<Uint8Array> {
     if (typeof html !== 'string') {
       throw new TypeError(
@@ -86,6 +89,8 @@ export class PdfPuppeteer {
     }
 
     const page = await this.#initializePage()
+
+    debug('Navigating to HTML content...')
 
     await page.goto(
       `data:text/html;base64,${Buffer.from(html).toString('base64')}`,
@@ -132,7 +137,7 @@ export class PdfPuppeteer {
    * @throws {Error} If there is an issue with loading the URL or generating the PDF.
    * @returns A Promise that resolves to a Uint8Array containing the PDF data.
    */
-  async fromUrl(url: string, pdfOptions: PDFOptions = {}): Promise<Uint8Array> {
+  async fromUrl(url: string, pdfOptions: PdfOptions = {}): Promise<Uint8Array> {
     if (typeof url !== 'string') {
       throw new TypeError(
         'Invalid Argument: URL expected as type of string and received a value of a different type. Check your request body and request headers.'
@@ -209,14 +214,16 @@ export class PdfPuppeteer {
       let puppeteerLaunchFunction = launchPuppeteer
 
       if (this.#pdfPuppeteerOptions.usePackagePuppeteer) {
+        // eslint-disable-next-line import-x/no-extraneous-dependencies, n/no-extraneous-import
         const puppeteerPackage = await import('puppeteer')
+
         puppeteerLaunchFunction = puppeteerPackage.launch
       }
 
       this.#browser = await puppeteerLaunchFunction(this.#puppeteerOptions)
     }
 
-    return await this.#browser.newPage()
+    return this.#browser.newPage()
   }
 
   #setBrowserCloseTimeout(): void {

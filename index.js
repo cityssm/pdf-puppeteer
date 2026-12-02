@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer';
 import { debuglog } from 'node:util';
 import launchPuppeteer from '@cityssm/puppeteer-launch';
 import exitHook from 'exit-hook';
@@ -28,17 +29,18 @@ export class PdfPuppeteer {
      * This method ensures that the browser is closed properly.
      */
     async closeBrowser() {
-        if (this.#browser !== undefined) {
-            debug('Closing browser...');
-            this.#clearBrowserCloseTimeout();
-            try {
-                await this.#browser.close();
-            }
-            catch (error) {
-                debug('Error closing browser:', error);
-            }
-            this.#browser = undefined;
+        if (this.#browser === undefined) {
+            return;
         }
+        debug('Closing browser...');
+        this.#clearBrowserCloseTimeout();
+        try {
+            await this.#browser.close();
+        }
+        catch (error) {
+            debug('Error closing browser:', error);
+        }
+        this.#browser = undefined;
     }
     /**
      * Converts HTML content to a PDF document.
@@ -60,6 +62,7 @@ export class PdfPuppeteer {
             throw new TypeError('Invalid Argument: HTML expected as type of string and received a value of a different type. Check your request body and request headers.');
         }
         const page = await this.#initializePage();
+        debug('Navigating to HTML content...');
         await page.goto(`data:text/html;base64,${Buffer.from(html).toString('base64')}`, {
             timeout: htmlNavigationTimeoutMillis,
             waitUntil: this.#puppeteerOptions.browser === 'firefox'
@@ -149,12 +152,13 @@ export class PdfPuppeteer {
             }
             let puppeteerLaunchFunction = launchPuppeteer;
             if (this.#pdfPuppeteerOptions.usePackagePuppeteer) {
+                // eslint-disable-next-line import-x/no-extraneous-dependencies, n/no-extraneous-import
                 const puppeteerPackage = await import('puppeteer');
                 puppeteerLaunchFunction = puppeteerPackage.launch;
             }
             this.#browser = await puppeteerLaunchFunction(this.#puppeteerOptions);
         }
-        return await this.#browser.newPage();
+        return this.#browser.newPage();
     }
     #setBrowserCloseTimeout() {
         this.#clearBrowserCloseTimeout();

@@ -1,3 +1,4 @@
+/* eslint-disable node-test/no-async-describe */
 import assert from 'node:assert';
 import os from 'node:os';
 import { describe, it } from 'node:test';
@@ -16,8 +17,7 @@ const html = /* html */ `
 `;
 await describe('pdf-puppeteer/package', async () => {
     await it('Converts HTML to PDF with package Puppeteer', async () => {
-        // eslint-disable-next-line no-useless-assignment
-        let isValidPdf = false;
+        let isValidPdf;
         const pdfPuppeteer = new PdfPuppeteer({
             disableSandbox: true,
             usePackagePuppeteer: true

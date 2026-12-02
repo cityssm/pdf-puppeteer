@@ -1,1 +1,2 @@
-export { default } from 'eslint-config-cityssm/eslint.packageConfig.js';
+declare const _default: import("eslint/config").ConfigObject[];
+export default _default;

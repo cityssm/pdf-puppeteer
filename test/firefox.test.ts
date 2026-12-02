@@ -1,3 +1,5 @@
+/* eslint-disable node-test/no-async-describe */
+
 import assert from 'node:assert'
 import fs from 'node:fs/promises'
 import os from 'node:os'
@@ -23,8 +25,7 @@ const html = `<html>
 
 await describe('pdf-puppeteer/firefox', async () => {
   await it('Converts HTML to PDF with a Firefox browser', async () => {
-    // eslint-disable-next-line no-useless-assignment
-    let isValidPdf = false
+    let isValidPdf: boolean
 
     const pdfPuppeteer = new PdfPuppeteer({
       browser: 'firefox',
@@ -45,8 +46,7 @@ await describe('pdf-puppeteer/firefox', async () => {
   })
 
   await it('Converts a website to PDF with a Firefox browser', async () => {
-    // eslint-disable-next-line no-useless-assignment
-    let isValidPdf = false
+    let isValidPdf: boolean
 
     const pdfPuppeteer = new PdfPuppeteer({
       browser: 'firefox',

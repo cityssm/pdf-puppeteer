@@ -1,7 +1,7 @@
-import { type PDFOptions, type PDFPuppeteerOptions } from './defaultOptions.js';
+import { type PdfOptions, type PdfPuppeteerOptions } from './defaultOptions.js';
 export declare class PdfPuppeteer {
     #private;
-    constructor(pdfPuppeteerOptions?: Partial<PDFPuppeteerOptions>);
+    constructor(pdfPuppeteerOptions?: Partial<PdfPuppeteerOptions>);
     /**
      * Closes the Puppeteer browser instance.
      * This method ensures that the browser is closed properly.
@@ -22,7 +22,7 @@ export declare class PdfPuppeteer {
      * @throws {TypeError} If the `html` parameter is not a string.
      * @throws {Error} If there is an issue with loading the HTML or generating the PDF.
      */
-    fromHtml(html: string, pdfOptions?: PDFOptions): Promise<Uint8Array>;
+    fromHtml(html: string, pdfOptions?: PdfOptions): Promise<Uint8Array>;
     /**
      * Converts a URL to a PDF document.
      * This method loads the content of the URL and generates a PDF from it.
@@ -36,7 +36,7 @@ export declare class PdfPuppeteer {
      * @throws {Error} If there is an issue with loading the URL or generating the PDF.
      * @returns A Promise that resolves to a Uint8Array containing the PDF data.
      */
-    fromUrl(url: string, pdfOptions?: PDFOptions): Promise<Uint8Array>;
+    fromUrl(url: string, pdfOptions?: PdfOptions): Promise<Uint8Array>;
 }
 export default PdfPuppeteer;
 export { DEBUG_NAMESPACE } from './debug.config.js';

@@ -1,10 +1,10 @@
 import type { PaperType } from '@cityssm/paper-sizes';
 import type { puppeteer } from '@cityssm/puppeteer-launch';
-export type PDFOptions = Omit<puppeteer.PDFOptions, 'format'> & {
+export type PdfOptions = Omit<puppeteer.PDFOptions, 'format'> & {
     format?: PaperType | puppeteer.PaperFormat;
 };
-export declare const defaultPdfOptions: PDFOptions;
-export interface PDFPuppeteerOptions {
+export declare const defaultPdfOptions: PdfOptions;
+export type PdfPuppeteerOptions = {
     /**
      * The browser to use.
      * Default: 'chrome'
@@ -30,8 +30,8 @@ export interface PDFPuppeteerOptions {
      * Default: `60000` (1 minute)
      */
     browserCloseTimeoutMillis: number;
-}
-export declare const defaultPdfPuppeteerOptions: PDFPuppeteerOptions;
+};
+export declare const defaultPdfPuppeteerOptions: PdfPuppeteerOptions;
 export declare const defaultPuppeteerOptions: puppeteer.LaunchOptions;
 export declare const htmlNavigationTimeoutMillis: number;
 export declare const urlNavigationTimeoutMillis: number;

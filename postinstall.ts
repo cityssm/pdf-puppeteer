@@ -12,8 +12,8 @@ try {
       ? '✔️  Chrome browser installed successfully.'
       : '✔️  Chrome browser already installed.'
   )
-} catch (error) {
-  console.error('❌  Error installing Chrome browser:', error)
+} catch (chromeError) {
+  console.error('❌  Error installing Chrome browser:', chromeError)
 
   try {
     const result = await testInstalledFirefoxBrowser(true)
@@ -22,7 +22,7 @@ try {
         ? '✔️  Firefox browser installed successfully.'
         : '✔️  Firefox browser already installed.'
     )
-  } catch (error) {
-    console.error('❌  Error installing Firefox browser:', error)
+  } catch (firefoxError) {
+    console.error('❌  Error installing Firefox browser:', firefoxError)
   }
 }
