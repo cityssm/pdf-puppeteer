@@ -49,7 +49,9 @@ take a look at [Puppeteer's Page PDF Options](https://pptr.dev/api/puppeteer.pdf
 ## Related Project
 
 [**@cityssm/paper-sizes**](https://github.com/cityssm/node-paper-sizes)<br />
-Retrieves exact dimensions for common paper sizes, including North American (ANSI and ARCH) and ISO. 
+Retrieves exact dimensions for common paper sizes, including North American
+(ANSI and ARCH) and ISO. 
 
 [**@cityssm/puppeteer-launch**](https://github.com/cityssm/puppeteer-launch)<br />
-Launches Puppeteer, falling back to system browsers when the cached ones aren't working or aren't available.
+Launches Puppeteer, falling back to system browsers when the cached ones aren't
+working or aren't available.
